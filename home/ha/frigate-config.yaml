@@ -140,7 +140,7 @@ cameras:
         timestamp:
           friendly_name: Timestamp
           enabled: true
-          coordinates: 1,0.316,0.523,0.084,0.182,0.13,0,0.172,0,0,1,0
+          coordinates: 1,0.501,0.521,0.28,0.189,0.089,0,0.103,0,0,1,0
     objects:
       track:
         - person
@@ -150,7 +150,7 @@ cameras:
             over_the_wall:
               friendly_name: Over the wall
               enabled: true
-              coordinates: 1,0.316,0.523,0.084,0.182,0.13,0,0.172,0,0,1,0
+              coordinates: 1,0.501,0.521,0.28,0.189,0.089,0,0.103,0,0,1,0
   hikvision-3:
     record:
       motion:
