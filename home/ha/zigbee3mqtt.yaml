@@ -1,3 +1,60 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: zigbee3mqtt
+  labels:
+    app: zigbee3mqtt
+data:
+  moes_sr_zs.mjs: |
+    // Moes SR-ZS (TS0726 _TZ3002_vaq2bfcu): 3 relays and 3 scene buttons.
+    // Same as the built-in definition, except the scene buttons publish
+    // button_single, button_double and button_hold, so HomeKit shows them as
+    // one button with three press types. The relay buttons still publish
+    // button_<n>_down.
+    import * as exposes from 'zigbee-herdsman-converters/lib/exposes';
+    import * as m from 'zigbee-herdsman-converters/lib/modernExtend';
+    import * as tuya from 'zigbee-herdsman-converters/lib/tuya';
+
+    const e = exposes.presets;
+
+    const sceneActions = {4: 'button_single', 5: 'button_double', 6: 'button_hold'};
+    const relayActions = {1: 'button_1_down', 2: 'button_2_down', 3: 'button_3_down'};
+
+    const sceneButtons = {
+        isModernExtend: true,
+        exposes: [e.action(Object.values(sceneActions))],
+        fromZigbee: [
+            {
+                cluster: 'genOnOff',
+                type: ['commandTuyaAction'],
+                convert: (model, msg, publish, options, meta) => {
+                    if (msg.data.value !== 0) return;
+                    const action = sceneActions[msg.endpoint.ID] ?? relayActions[msg.endpoint.ID];
+                    if (action) return {action};
+                },
+            },
+        ],
+    };
+
+    export default {
+        fingerprint: tuya.fingerprint('TS0726', ['_TZ3002_vaq2bfcu']),
+        model: 'SR-ZS',
+        vendor: 'Moes',
+        description: 'Smart switch (light + scene)',
+        extend: [
+            tuya.modernExtend.tuyaBase(),
+            m.deviceEndpoints({endpoints: {l1: 1, l2: 2, l3: 3}}),
+            tuya.modernExtend.tuyaOnOff({
+                endpoints: ['l1', 'l2', 'l3'],
+                powerOnBehavior2: true,
+                switchMode: true,
+            }),
+            sceneButtons,
+            tuya.modernExtend.tuyaLedIndicator(),
+        ],
+    };
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -63,12 +120,19 @@ spec:
         volumeMounts:
         - name: data
           mountPath: /app/data
+        - name: external-converters
+          mountPath: /app/data/external_converters/moes_sr_zs.mjs
+          subPath: moes_sr_zs.mjs
+          readOnly: true
       restartPolicy: Always
       volumes:
       - name: data
         hostPath:
           path: /home/ha/zigbee3mqtt
           type: Directory
+      - name: external-converters
+        configMap:
+          name: zigbee3mqtt
       nodeSelector:
         kubernetes.io/hostname: node2
 ---
