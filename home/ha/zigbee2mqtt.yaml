@@ -16,6 +16,10 @@ spec:
       labels:
         app: zigbee2mqtt
     spec:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
       containers:
       - image: koenkk/zigbee2mqtt:2.14.4
         imagePullPolicy: IfNotPresent
