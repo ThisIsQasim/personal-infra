@@ -25,6 +25,7 @@ spec:
         - ytdl.home.com
         - torrent.home.com
         - zigbee2mqtt.home.com
+        - zigbee3mqtt.home.com
         - homebridge.home.com
         - scrypted.home.com
         - frigate.home.com

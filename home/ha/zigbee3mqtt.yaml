@@ -1,0 +1,117 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: zigbee3mqtt
+  name: zigbee3mqtt
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: zigbee3mqtt
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: zigbee3mqtt
+    spec:
+      containers:
+      - image: koenkk/zigbee2mqtt:2.14.4
+        imagePullPolicy: IfNotPresent
+        name: zigbee3mqtt
+        env:
+        - name: TZ
+          value: 'Asia/Karachi'
+        - name: ZIGBEE2MQTT_CONFIG_SERIAL_PORT
+          value: 'tcp://y.y.y.y
+        - name: ZIGBEE2MQTT_CONFIG_SERIAL_BAUDRATE
+          value: "115200"
+        - name: ZIGBEE2MQTT_CONFIG_SERIAL_ADAPTER
+          value: 'zstack'
+        - name: ZIGBEE2MQTT_CONFIG_FRONTEND_ENABLED
+          value: "true"
+        - name: ZIGBEE2MQTT_CONFIG_FRONTEND_PORT
+          value: "8080"
+        - name: ZIGBEE2MQTT_CONFIG_MQTT_SERVER
+          value: 'mqtt://mqtt:1883'
+        - name: ZIGBEE2MQTT_CONFIG_MQTT_BASE_TOPIC
+          value: 'zigbee3mqtt'
+        - name: ZIGBEE2MQTT_CONFIG_MQTT_USER
+          valueFrom:
+            secretKeyRef:
+              name: mqtt
+              key: MQTT_USERNAME
+        - name: ZIGBEE2MQTT_CONFIG_MQTT_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mqtt
+              key: MQTT_PASSWORD
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        resources:
+          requests:
+            cpu: "100m"
+          limits:
+            memory: "1Gi"
+        volumeMounts:
+        - name: data
+          mountPath: /app/data
+      restartPolicy: Always
+      volumes:
+      - name: data
+        hostPath:
+          path: /home/ha/zigbee3mqtt
+          type: Directory
+      nodeSelector:
+        kubernetes.io/hostname: node2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: zigbee3mqtt
+  name: zigbee3mqtt
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8080
+    targetPort: http
+    protocol: TCP
+    name: http
+  selector:
+    app: zigbee3mqtt
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: zigbee3mqtt
+  labels:
+    app: zigbee3mqtt
+  annotations:
+    gethomepage.dev/description: Zigbee to MQTT (second network)
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/group: Home Automation
+    gethomepage.dev/icon: zigbee2mqtt.png
+    gethomepage.dev/name: Zigbee3MQTT
+    gethomepage.dev/pod-selector: app=zigbee3mqtt
+    gethomepage.dev/weight: "41"
+spec:
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: gateway
+    namespace: istio-ingress
+    sectionName: https
+  hostnames:
+  - zigbee3mqtt.home.com
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    backendRefs:
+    - name: zigbee3mqtt
+      port: 8080

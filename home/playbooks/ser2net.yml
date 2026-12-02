@@ -1,5 +1,5 @@
 ---
-- hosts: raspberrypi-solar
+- hosts: raspberrypis
   become: true
   force_handlers: true
   roles:

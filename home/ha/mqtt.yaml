@@ -39,6 +39,7 @@ data:
     remote_clientid ${MY_NODE_NAME}
     try_private true
     topic zigbee2mqtt/# both 0
+    topic zigbee3mqtt/# both 0
     EOF
     else
       echo "Skipping bridge conf"
@@ -168,7 +169,7 @@ spec:
         - name: MQTT_ADDRESS
           value: 127.0.0.1
         - name: MQTT_IGNORED_TOPICS
-          value: "frigate/stats,frigate/events,frigate/*snapshot,zigbee2mqtt/bridge/*"
+          value: "frigate/stats,frigate/events,frigate/*snapshot,zigbee2mqtt/bridge/*,zigbee3mqtt/bridge/*"
         - name: ZIGBEE2MQTT_AVAILABILITY
           value: "True"
         envFrom:
@@ -285,7 +286,7 @@ spec:
         - name: MQTT_ADDRESS
           value: 127.0.0.1
         - name: MQTT_IGNORED_TOPICS
-          value: "frigate/stats,frigate/events,frigate/*snapshot,zigbee2mqtt/bridge/*"
+          value: "frigate/stats,frigate/events,frigate/*snapshot,zigbee2mqtt/bridge/*,zigbee3mqtt/bridge/*"
         - name: ZIGBEE2MQTT_AVAILABILITY
           value: "True"
         envFrom:
