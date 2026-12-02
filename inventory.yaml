@@ -79,6 +79,7 @@ k8s_cluster:
     kube_vip_services_enabled: true
     kube_vip_enableServicesElection: true
     kube_vip_arp_enabled: true
+    kube_vip_interface: eno1
     kube_vip_leaseduration: 15
     kube_vip_renewdeadline: 10
     kube_vip_retryperiod: 2
