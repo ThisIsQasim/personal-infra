@@ -5,34 +5,65 @@
   ansible.builtin.import_role:
     name: prometheus.prometheus.node_exporter
   vars:
-    node_exporter_web_listen_address: "127.0.0.1:9100"
+    node_exporter_web_listen_address: "0.0.0.0:{{ node_exporter_port }}"
   tags: monitoring
 
-- name: Include the community provided prometheus role
-  ansible.builtin.import_role:
-    name: prometheus.prometheus.prometheus
-  vars:
-    prometheus_agent_mode: true
-    prometheus_storage_retention: "7h"
-    prometheus_web_listen_address: "127.0.0.1:9090"
-    prometheus_scrape_configs:
-      - job_name: "node-exporter"
-        scrape_interval: 10s
-        static_configs:
-        - targets: ["{{ inventory_hostname }}:9100"]
-    prometheus_remote_write:
-      - url: "{{ prometheus_url }}"
-        basic_auth:
-          username: "{{ prometheus_username }}"
-          password: "{{ prometheus_password }}"
+- name: Stop and disable the prometheus agent
+  ansible.builtin.systemd_service:
+    name: prometheus
+    state: stopped
+    enabled: false
+  register: prometheus_service
+  failed_when: prometheus_service is failed and 'Could not find the requested service' not in prometheus_service.msg | default('')
   tags: monitoring
 
-- name: Copy rules for node exporter
-  ansible.builtin.copy:
-    src: node_rules.yaml
-    dest: "{{ prometheus_config_dir }}/rules/node_exporter.rules"
-    mode: '644'
-    backup: true
-  notify:
-    - restart prometheus
+- name: Remove the prometheus agent
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop:
+    - /etc/systemd/system/prometheus.service
+    - /usr/local/bin/prometheus
+    - /usr/local/bin/promtool
+    - "{{ prometheus_config_dir }}"
+    - /var/lib/prometheus
+  notify: reload systemd
+  tags: monitoring
+
+- name: Install iptables-persistent
+  ansible.builtin.package:
+    name: iptables-persistent
+    state: present
+  tags: monitoring
+
+- name: Allow node_exporter scrapes from the allowed source
+  ansible.builtin.iptables:
+    chain: INPUT
+    protocol: tcp
+    destination_port: "{{ node_exporter_port }}"
+    source: "{{ node_exporter_allowed_source }}"
+    jump: ACCEPT
+    comment: node_exporter allowed source
+  notify: save node_exporter iptables
+  tags: monitoring
+
+- name: Drop all other IPv4 node_exporter connections
+  ansible.builtin.iptables:
+    chain: INPUT
+    protocol: tcp
+    destination_port: "{{ node_exporter_port }}"
+    jump: DROP
+    comment: node_exporter drop others
+  notify: save node_exporter iptables
+  tags: monitoring
+
+- name: Drop all IPv6 node_exporter connections
+  ansible.builtin.iptables:
+    ip_version: ipv6
+    chain: INPUT
+    protocol: tcp
+    destination_port: "{{ node_exporter_port }}"
+    jump: DROP
+    comment: node_exporter drop others
+  notify: save node_exporter iptables
   tags: monitoring

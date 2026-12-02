@@ -8,6 +8,7 @@ commonAnnotations:
 
 resources:
 - namespace.yaml
+- raspberrypis.yaml
 - https://github.com/dotdc/grafana-dashboards-kubernetes
 
 helmCharts:

@@ -1,0 +1,19 @@
+---
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: raspberrypis
+  labels:
+    release: prometheus
+spec:
+  jobName: node-exporter
+  scrapeInterval: 30s
+  staticConfigs:
+  - targets:
+    - y.y.y.y
+    labels:
+      instance: raspberrypi-solar
+  - targets:
+    - y.y.y.y
+    labels:
+      instance: raspberrypi-zigbee
