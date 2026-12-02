@@ -1,33 +1,11 @@
 ---
-# Documentation for the community maintained prometheus role
-# https://prometheus-community.github.io/ansible/branch/main/prometheus_role.html
+# Documentation for the community maintained node_exporter role
+# https://prometheus-community.github.io/ansible/branch/main/node_exporter_role.html
 - name: Include the community provided node_exporter role
   ansible.builtin.import_role:
     name: prometheus.prometheus.node_exporter
   vars:
     node_exporter_web_listen_address: "0.0.0.0:{{ node_exporter_port }}"
-  tags: monitoring
-
-- name: Stop and disable the prometheus agent
-  ansible.builtin.systemd_service:
-    name: prometheus
-    state: stopped
-    enabled: false
-  register: prometheus_service
-  failed_when: prometheus_service is failed and 'Could not find the requested service' not in prometheus_service.msg | default('')
-  tags: monitoring
-
-- name: Remove the prometheus agent
-  ansible.builtin.file:
-    path: "{{ item }}"
-    state: absent
-  loop:
-    - /etc/systemd/system/prometheus.service
-    - /usr/local/bin/prometheus
-    - /usr/local/bin/promtool
-    - "{{ prometheus_config_dir }}"
-    - /var/lib/prometheus
-  notify: reload systemd
   tags: monitoring
 
 - name: Install iptables-persistent

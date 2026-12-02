@@ -1,4 +1,3 @@
 ---
-prometheus_config_dir: "/etc/prometheus"
 node_exporter_port: 9100
 node_exporter_allowed_source: y.y.y.y
