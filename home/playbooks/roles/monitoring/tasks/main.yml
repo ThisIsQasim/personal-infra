@@ -14,14 +14,29 @@
     state: present
   tags: monitoring
 
-- name: Allow node_exporter scrapes from the allowed source
+- name: Remove the old node_exporter allow rule for y.y.y.y
   ansible.builtin.iptables:
     chain: INPUT
     protocol: tcp
     destination_port: "{{ node_exporter_port }}"
-    source: "{{ node_exporter_allowed_source }}"
+    source: y.y.y.y
     jump: ACCEPT
     comment: node_exporter allowed source
+    state: absent
+  notify: save node_exporter iptables
+  tags: monitoring
+
+# Inserted at the top of INPUT so they come before the drop rule below
+- name: Allow node_exporter scrapes from the cluster nodes
+  ansible.builtin.iptables:
+    chain: INPUT
+    action: insert
+    protocol: tcp
+    destination_port: "{{ node_exporter_port }}"
+    source: "{{ item }}"
+    jump: ACCEPT
+    comment: node_exporter allowed source
+  loop: "{{ node_exporter_allowed_sources }}"
   notify: save node_exporter iptables
   tags: monitoring
 

@@ -1,3 +1,7 @@
 ---
 node_exporter_port: 9100
-node_exporter_allowed_source: y.y.y.y
+# The cluster nodes' addresses on the IoT VLAN, where the scrapes come from
+node_exporter_allowed_sources:
+  - y.y.y.y
+  - y.y.y.y
+  - y.y.y.y
