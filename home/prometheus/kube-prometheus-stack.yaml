@@ -3,7 +3,7 @@ prometheus:
   prometheusSpec:
     externalUrl: "https://prometheus.home.com"
     externalLabels:
-      cluster: home
+      k8s_cluster: home
     remoteWrite:
     - url: "https://cortex.work.com/api/v1/push"
       messageVersion: V2.0
