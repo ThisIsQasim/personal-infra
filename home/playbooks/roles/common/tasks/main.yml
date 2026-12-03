@@ -3,14 +3,18 @@
   ansible.builtin.package:
     name: ntpsec
     state: present
-  tags: ntp
+  tags:
+  - common
+  - ntp
 
 - name: Make sure ntpsec is running and enabled
   ansible.builtin.service:
     name: ntpsec
     state: started
     enabled: true
-  tags: ntp
+  tags:
+  - common
+  - ntp
 
 # Translate the ansible provided architecture name to debian style architecture names
 - name: Set DPKG architecture
@@ -24,4 +28,12 @@
     regexp: '.*{{ inventory_hostname }}$'
     line: "127.0.0.1 {{ inventory_hostname }}"
     state: present
-  tags: etchostsupdate
+  tags:
+  - common
+  - etchostsupdate
+
+- name: Make sure tmux is installed
+  ansible.builtin.package:
+    name: tmux
+    state: present
+  tags: common
