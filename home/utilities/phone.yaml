@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
       - name: phone
-        image: golang:1.24-bookworm
+        image: golang:1.27-bookworm
         imagePullPolicy: IfNotPresent
         command: ["sleep", "infinity"]
         envFrom:
