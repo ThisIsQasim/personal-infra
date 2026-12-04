@@ -1,0 +1,55 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sip-answer
+  labels:
+    app: sip-answer
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: sip-answer
+  template:
+    metadata:
+      labels:
+        app: sip-answer
+      annotations:
+        # Routes to the carrier's SIP proxy /24s via the ONT (y.y.y.y
+        # scoped to just this pod's attachment via cni-args rather than the
+        # shared macvlan-iot NAD's IPAM config (unverified against the live
+        # cluster -- check `ip route` inside the pod on this interface after
+        # it comes up).
+        k8s.v1.cni.cncf.io/networks: '[
+          { "name" : "macvlan-iot", "namespace": "kube-system", "interface": "macvlan1", "ips": [ "y.y.y.y
+            "cni-args": { "routes": [
+              { "dst": "y.y.y.y
+              { "dst": "y.y.y.y
+            ] } } ]'
+    spec:
+      containers:
+      - name: sip-answer
+        image: golang:1.24-bookworm
+        imagePullPolicy: IfNotPresent
+        command: ["sleep", "infinity"]
+        resources:
+          requests:
+            cpu: "50m"
+          limits:
+            memory: "512Mi"
+        securityContext:
+          runAsNonRoot: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      restartPolicy: Always
+      nodeSelector:
+        kubernetes.io/hostname: node2
+      volumes:
+      - name: data
+        emptyDir: {}
