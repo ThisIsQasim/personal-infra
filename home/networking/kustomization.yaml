@@ -8,7 +8,6 @@ resources:
 - ddclient.yaml
 - speedtest.yaml
 - zte-hack.yaml
-- sip-answer.yaml
 - httpbin.yaml
 - byedpi.yaml
 

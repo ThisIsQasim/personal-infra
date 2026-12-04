@@ -2,29 +2,34 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: sip-answer
+  name: phone
   labels:
-    app: sip-answer
+    app: phone
 spec:
   replicas: 1
   strategy:
     type: Recreate
   selector:
     matchLabels:
-      app: sip-answer
+      app: phone
   template:
     metadata:
       labels:
-        app: sip-answer
+        app: phone
       annotations:
         k8s.v1.cni.cncf.io/networks: '[
           { "name" : "macvlan-iot", "namespace": "kube-system", "interface": "macvlan1", "ips": [ "y.y.y.y
     spec:
       containers:
-      - name: sip-answer
+      - name: phone
         image: golang:1.24-bookworm
         imagePullPolicy: IfNotPresent
         command: ["sleep", "infinity"]
+        envFrom:
+        - configMapRef:
+            name: phone
+        - secretRef:
+            name: phone
         resources:
           requests:
             cpu: "50m"

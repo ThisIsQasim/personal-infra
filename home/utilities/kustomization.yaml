@@ -9,6 +9,12 @@ resources:
 - apcupsd.yaml
 - backups.yaml
 - oidc-discovery.yaml
+- phone.yaml
+
+configMapGenerator:
+- name: phone
+  envs:
+  - phone.env
 
 generators:
 - |
@@ -33,3 +39,9 @@ generators:
         kustomize.config.k8s.io/needs-hash: "true"
     files:
     - id_rsa=./backups.enc.pem
+  - metadata:
+      name: phone
+      annotations:
+        kustomize.config.k8s.io/needs-hash: "true"
+    envs:
+    - ./phone.enc.env
