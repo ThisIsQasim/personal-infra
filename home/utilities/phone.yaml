@@ -25,6 +25,10 @@ spec:
         image: golang:1.27-bookworm
         imagePullPolicy: IfNotPresent
         command: ["sleep", "infinity"]
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
         envFrom:
         - configMapRef:
             name: phone
@@ -51,3 +55,45 @@ spec:
         hostPath:
           path: /home/utilities/phone
           type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: phone
+  labels:
+    app: phone
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8080
+    targetPort: http
+    protocol: TCP
+    name: http
+  selector:
+    app: phone
+---
+# Not behind the gateway's forward auth: the app signs users in with
+# Authentik itself.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: phone
+  labels:
+    app: phone
+spec:
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: gateway
+    namespace: istio-ingress
+    sectionName: https
+  hostnames:
+  - phone.home.com
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    backendRefs:
+    - name: phone
+      port: 8080
