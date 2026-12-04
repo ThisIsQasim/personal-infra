@@ -45,7 +45,9 @@ spec:
           mountPath: /data
       restartPolicy: Always
       nodeSelector:
-        kubernetes.io/hostname: node2
+        kubernetes.io/hostname: node1
       volumes:
       - name: data
-        emptyDir: {}
+        hostPath:
+          path: /home/utilities/phone
+          type: DirectoryOrCreate
