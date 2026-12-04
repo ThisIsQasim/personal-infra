@@ -325,6 +325,10 @@ k8s_cluster:
               "rangeStart": "y.y.y.y
               "rangeEnd": "y.y.y.y
               "gateway": "y.y.y.y
+              "routes": [
+                { "dst": "y.y.y.y
+                { "dst": "y.y.y.y
+              ]
             }
           }'
       ---
