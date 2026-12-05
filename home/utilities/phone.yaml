@@ -24,7 +24,8 @@ spec:
       - name: phone
         image: golang:1.27-bookworm
         imagePullPolicy: IfNotPresent
-        command: ["sleep", "infinity"]
+        # The phone binary is built from the phone repo and copied to /data/phone.
+        command: ["/data/phone/phone"]
         ports:
         - name: http
           containerPort: 8080
