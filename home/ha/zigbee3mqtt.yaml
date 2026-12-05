@@ -159,7 +159,7 @@ metadata:
   labels:
     app: zigbee3mqtt
   annotations:
-    gethomepage.dev/description: Zigbee to MQTT (second network)
+    gethomepage.dev/description: Zigbee to MQTT 2
     gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Home Automation
     gethomepage.dev/icon: zigbee2mqtt.png
