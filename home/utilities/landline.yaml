@@ -111,6 +111,14 @@ metadata:
   name: landline
   labels:
     app: landline
+  annotations:
+    gethomepage.dev/description: Home phone
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/group: Household
+    gethomepage.dev/icon: https://landline.home.com/icon-192.png
+    gethomepage.dev/name: landline
+    gethomepage.dev/pod-selector: app=landline
+    gethomepage.dev/weight: "40"
 spec:
   parentRefs:
   - group: gateway.networking.k8s.io
