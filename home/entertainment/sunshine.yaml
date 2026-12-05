@@ -79,7 +79,7 @@ spec:
       securityContext:
         fsGroup: 1001
       containers:
-      - image: ghcr.io/thisisqasim/steam-headless:fedora@sha256:f47e825711254dd821ca499aede3c76dd159f65a6dadc6cafed6ec5255d6a417
+      - image: ghcr.io/thisisqasim/steam-headless:fedora@sha256:e9a47c035f324fb05261fbe5e89cbabc17f8f81a2144ee31d30571c49f84e16b
         name: server
         securityContext:
           privileged: true
