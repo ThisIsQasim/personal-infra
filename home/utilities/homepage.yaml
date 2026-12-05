@@ -45,11 +45,6 @@ data:
             icon: unifi-controller.png
             description: Network Management Console
         - Storage: []
-    - Household:
-        - Monica:
-            href: https://monica.home.com
-            icon: monica.png
-            description: Personal CRM
     - System:
         - Gitea:
             href: https://git.project.com/
