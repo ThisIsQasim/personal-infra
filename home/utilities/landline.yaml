@@ -1,40 +1,70 @@
 ---
+# The pod's own address on the home LAN, for WebRTC call audio. sbr routes
+# everything sent from y.y.y.y
+# LAN's gateway, so answers to browsers on the internet leave the way their
+# packets came in rather than through the cluster network.
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: landline-lan
+spec:
+  config: '{
+      "cniVersion": "0.4.0",
+      "name": "landline-lan",
+      "plugins": [
+        {
+          "type": "macvlan",
+          "master": "eno1",
+          "mode": "bridge",
+          "ipam": {
+            "type": "static",
+            "addresses": [ { "address": "y.y.y.y
+          }
+        },
+        { "type": "sbr" }
+      ]
+    }'
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: phone
+  name: landline
   labels:
-    app: phone
+    app: landline
 spec:
   replicas: 1
   strategy:
     type: Recreate
   selector:
     matchLabels:
-      app: phone
+      app: landline
   template:
     metadata:
       labels:
-        app: phone
+        app: landline
       annotations:
         k8s.v1.cni.cncf.io/networks: '[
           { "name" : "macvlan-iot", "namespace": "kube-system", "interface": "macvlan1", "ips": [ "y.y.y.y
+          { "name" : "landline-lan", "interface": "macvlan2" }]'
     spec:
       containers:
-      - name: phone
+      - name: landline
         image: golang:1.27-bookworm
         imagePullPolicy: IfNotPresent
-        # The phone binary is built from the phone repo and copied to /data/phone.
-        command: ["/data/phone/phone"]
+        # The landline binary is built from the landline repo and copied to /data/landline.
+        command: ["/data/landline/landline"]
         ports:
         - name: http
           containerPort: 8080
           protocol: TCP
+        - name: webrtc
+          containerPort: 8556
+          protocol: UDP
         envFrom:
         - configMapRef:
-            name: phone
+            name: landline
         - secretRef:
-            name: phone
+            name: landline
         resources:
           requests:
             cpu: "50m"
@@ -54,15 +84,15 @@ spec:
       volumes:
       - name: data
         hostPath:
-          path: /home/utilities/phone
+          path: /home/utilities/landline
           type: DirectoryOrCreate
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: phone
+  name: landline
   labels:
-    app: phone
+    app: landline
 spec:
   type: ClusterIP
   ports:
@@ -71,16 +101,16 @@ spec:
     protocol: TCP
     name: http
   selector:
-    app: phone
+    app: landline
 ---
 # Not behind the gateway's forward auth: the app signs users in with
 # Authentik itself.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: phone
+  name: landline
   labels:
-    app: phone
+    app: landline
 spec:
   parentRefs:
   - group: gateway.networking.k8s.io
@@ -89,12 +119,12 @@ spec:
     namespace: istio-ingress
     sectionName: https
   hostnames:
-  - phone.home.com
+  - landline.home.com
   rules:
   - matches:
     - path:
         type: PathPrefix
         value: /
     backendRefs:
-    - name: phone
+    - name: landline
       port: 8080

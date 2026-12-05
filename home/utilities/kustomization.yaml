@@ -9,12 +9,12 @@ resources:
 - apcupsd.yaml
 - backups.yaml
 - oidc-discovery.yaml
-- phone.yaml
+- landline.yaml
 
 configMapGenerator:
-- name: phone
+- name: landline
   envs:
-  - phone.env
+  - landline.env
 
 generators:
 - |
@@ -40,8 +40,8 @@ generators:
     files:
     - id_rsa=./backups.enc.pem
   - metadata:
-      name: phone
+      name: landline
       annotations:
         kustomize.config.k8s.io/needs-hash: "true"
     envs:
-    - ./phone.enc.env
+    - ./landline.enc.env
