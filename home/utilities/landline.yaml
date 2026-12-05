@@ -58,7 +58,7 @@ spec:
           containerPort: 8080
           protocol: TCP
         - name: webrtc
-          containerPort: 8556
+          containerPort: 18556
           protocol: UDP
         envFrom:
         - configMapRef:
