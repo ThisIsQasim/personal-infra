@@ -49,10 +49,11 @@ spec:
     spec:
       containers:
       - name: landline
-        image: golang:1.27-bookworm
+        image: ghcr.io/thisisqasim/landline:0.2.0
         imagePullPolicy: IfNotPresent
-        # The landline binary is built from the landline repo and copied to /data/landline.
-        command: ["/data/landline/landline"]
+        # Set here so a sync puts it back: to try an unreleased build, patch
+        # command to a binary copied to /data/landline/landline.
+        command: ["/usr/local/bin/landline"]
         ports:
         - name: http
           containerPort: 8080
