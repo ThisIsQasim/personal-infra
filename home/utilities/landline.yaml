@@ -51,9 +51,9 @@ spec:
       - name: landline
         image: ghcr.io/thisisqasim/landline:0.2.0
         imagePullPolicy: IfNotPresent
-        # Set here so a sync puts it back: to try an unreleased build, patch
-        # command to a binary copied to /data/landline/landline.
-        command: ["/usr/local/bin/landline"]
+        # No command here, so a patched one survives a sync: to try an
+        # unreleased build, patch command to a binary copied to
+        # /data/landline/landline, and remove the patch to go back.
         ports:
         - name: http
           containerPort: 8080
