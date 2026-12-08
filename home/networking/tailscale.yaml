@@ -62,6 +62,7 @@ spec:
           "namespace": "kube-system",
           "interface": "macvlan0",
           "ips": [ "y.y.y.y
+          "mac": "02:fe:ed:00:00:ea",
           "default-route": ["y.y.y.y
         }]'
     spec:
