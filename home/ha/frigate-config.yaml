@@ -10,15 +10,33 @@ face_recognition:
   model_size: small
 auth:
   enabled: false
+  roles:
+    ground:
+      - hikvision-1
+      - hikvision-3
+      - hikvision-2
+      - hikvision-5
+      - hikvision-4
+      - hikvision-6
+      - hikvision-8
+      - hikvision-7
 proxy:
-  default_role: viewer
+  default_role: ground
   separator: '|' # This value defaults to a comma, but Authentik uses a pipe, for example.
   header_map:
-    user: X-authentik-username
+    user: x-authentik-username
     role: x-authentik-groups
+    role_map:
+      admin:
+        - Home Automation Admins
+      viewer:
+        - Frigate Readonly
+      ground:
+        - Frigate Ground
 logger:
   default: info
-  # logs:
+  logs:
+    frigate.api.auth: debug
   #   frigate.app: debug
   #   frigate.mqtt: debug
   #   frigate.object_detection: debug
