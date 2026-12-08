@@ -35,8 +35,8 @@ proxy:
         - Frigate Ground
 logger:
   default: info
-  logs:
-    frigate.api.auth: debug
+  # logs:
+  #   frigate.api.auth: debug
   #   frigate.app: debug
   #   frigate.mqtt: debug
   #   frigate.object_detection: debug
