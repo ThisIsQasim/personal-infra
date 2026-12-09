@@ -21,7 +21,7 @@ spec:
         runAsUser: 1001
         runAsGroup: 1001
       containers:
-      - image: ghcr.io/thisisqasim/transmission:0.0.26
+      - image: ghcr.io/thisisqasim/transmission:2026.12.09
         imagePullPolicy: IfNotPresent
         name: transmission
         env:

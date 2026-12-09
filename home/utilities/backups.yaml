@@ -20,7 +20,7 @@ spec:
         spec:
           containers:
           - name: backups
-            image: ghcr.io/thisisqasim/rsync:0.0.26
+            image: ghcr.io/thisisqasim/rsync:2026.12.09
             command:
             - /bin/sh
             - -c
