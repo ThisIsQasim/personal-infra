@@ -50,7 +50,7 @@ spec:
     spec:
       containers:
       - name: landline
-        image: ghcr.io/thisisqasim/landline:0.3.1
+        image: ghcr.io/thisisqasim/landline:0.3.2
         imagePullPolicy: IfNotPresent
         # No command here, so a patched one survives a sync: to try an
         # unreleased build, patch command to a binary copied to
