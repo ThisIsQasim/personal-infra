@@ -16,7 +16,7 @@ spec:
         app: zte-hack
     spec:
       containers:
-      - image: ghcr.io/thisisqasim/zte-hack:0.0.25
+      - image: ghcr.io/thisisqasim/zte-hack:0.0.26
         imagePullPolicy: IfNotPresent
         name: zte-hack
         envFrom:
@@ -27,6 +27,10 @@ spec:
           value: "y.y.y.y
         - name: RTP_DNAT_IP
           value: "y.y.y.y
+        ports:
+        - name: heal
+          containerPort: 8081
+          protocol: TCP
         resources:
           requests:
             cpu: "10m"
@@ -37,3 +41,22 @@ spec:
           capabilities:
             drop:
             - ALL
+---
+# landline posts here when it sees SIP or call audio actually break, so
+# zte-hack can recheck/re-apply the CPE's SNAT/DNAT/route rules right away
+# instead of waiting for its own periodic health check.
+apiVersion: v1
+kind: Service
+metadata:
+  name: zte-hack
+  labels:
+    app: zte-hack
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8081
+    targetPort: heal
+    protocol: TCP
+    name: heal
+  selector:
+    app: zte-hack
