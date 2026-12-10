@@ -88,18 +88,22 @@ go2rtc:
       - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
     hikvision-2:
       - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+      - ffmpeg:hikvision-2#audio=opus
     hikvision-3:
       - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
     hikvision-4:
       - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
     hikvision-5:
       - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+      - ffmpeg:hikvision-5#audio=opus
     hikvision-6:
       - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
     hikvision-7:
       - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+      - ffmpeg:hikvision-7#audio=opus
     hikvision-8:
       - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+      - ffmpeg:hikvision-8#audio=opus
     hikvision-9:
       - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
     hikvision-10:
