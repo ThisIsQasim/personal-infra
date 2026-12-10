@@ -115,6 +115,32 @@ go2rtc:
     pollo-2:
       - rtsp://admin:{FRIGATE_POLLO_PASSWORD}@y.y.y.y
       - ffmpeg:pollo-2#audio=aac
+    hikvision-1_sub:
+      - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+    hikvision-2_sub:
+      - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+    hikvision-3_sub:
+      - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+    hikvision-4_sub:
+      - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+    hikvision-5_sub:
+      - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+    hikvision-6_sub:
+      - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+    hikvision-7_sub:
+      - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+    hikvision-8_sub:
+      - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+    hikvision-9_sub:
+      - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+    hikvision-10_sub:
+      - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+    hikvision-11_sub:
+      - rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+    pollo-1_sub:
+      - rtsp://admin:{FRIGATE_POLLO_PASSWORD}@y.y.y.y
+    pollo-2_sub:
+      - rtsp://admin:{FRIGATE_POLLO_PASSWORD}@y.y.y.y
   webrtc:
     candidates:
       - y.y.y.y
@@ -130,10 +156,13 @@ cameras:
         - path: rtsp://127.0.0.1:8554/hikvision-1
           roles:
             - record
-        - path: 
-            rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+        - path: rtsp://127.0.0.1:8554/hikvision-1_sub
           roles:
             - detect
+    live:
+      streams:
+        Main Stream: hikvision-1
+        Sub Stream: hikvision-1_sub
     motion:
       mask:
         timestamp:
@@ -149,10 +178,13 @@ cameras:
         - path: rtsp://127.0.0.1:8554/hikvision-2
           roles:
             - record
-        - path: 
-            rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+        - path: rtsp://127.0.0.1:8554/hikvision-2_sub
           roles:
             - detect
+    live:
+      streams:
+        Main Stream: hikvision-2
+        Sub Stream: hikvision-2_sub
     motion:
       mask:
         timestamp:
@@ -178,10 +210,13 @@ cameras:
         - path: rtsp://127.0.0.1:8554/hikvision-3
           roles:
             - record
-        - path: 
-            rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+        - path: rtsp://127.0.0.1:8554/hikvision-3_sub
           roles:
             - detect
+    live:
+      streams:
+        Main Stream: hikvision-3
+        Sub Stream: hikvision-3_sub
     objects:
       track:
         - person
@@ -197,10 +232,13 @@ cameras:
         - path: rtsp://127.0.0.1:8554/hikvision-4
           roles:
             - record
-        - path: 
-            rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+        - path: rtsp://127.0.0.1:8554/hikvision-4_sub
           roles:
             - detect
+    live:
+      streams:
+        Main Stream: hikvision-4
+        Sub Stream: hikvision-4_sub
     motion:
       mask:
         timestamp:
@@ -226,10 +264,13 @@ cameras:
         - path: rtsp://127.0.0.1:8554/hikvision-5
           roles:
             - record
-        - path: 
-            rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+        - path: rtsp://127.0.0.1:8554/hikvision-5_sub
           roles:
             - detect
+    live:
+      streams:
+        Main Stream: hikvision-5
+        Sub Stream: hikvision-5_sub
     motion:
       mask:
         motion_mask_1:
@@ -255,10 +296,13 @@ cameras:
         - path: rtsp://127.0.0.1:8554/hikvision-6
           roles:
             - record
-        - path: 
-            rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+        - path: rtsp://127.0.0.1:8554/hikvision-6_sub
           roles:
             - detect
+    live:
+      streams:
+        Main Stream: hikvision-6
+        Sub Stream: hikvision-6_sub
     motion:
       mask:
         timestamp:
@@ -274,10 +318,13 @@ cameras:
         - path: rtsp://127.0.0.1:8554/hikvision-7
           roles:
             - record
-        - path: 
-            rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+        - path: rtsp://127.0.0.1:8554/hikvision-7_sub
           roles:
             - detect
+    live:
+      streams:
+        Main Stream: hikvision-7
+        Sub Stream: hikvision-7_sub
     motion:
       mask:
         timestamp:
@@ -311,10 +358,13 @@ cameras:
         - path: rtsp://127.0.0.1:8554/hikvision-8
           roles:
             - record
-        - path: 
-            rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+        - path: rtsp://127.0.0.1:8554/hikvision-8_sub
           roles:
             - detect
+    live:
+      streams:
+        Main Stream: hikvision-8
+        Sub Stream: hikvision-8_sub
     objects:
       track:
         - person
@@ -330,10 +380,13 @@ cameras:
         - path: rtsp://127.0.0.1:8554/hikvision-9
           roles:
             - record
-        - path: 
-            rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+        - path: rtsp://127.0.0.1:8554/hikvision-9_sub
           roles:
             - detect
+    live:
+      streams:
+        Main Stream: hikvision-9
+        Sub Stream: hikvision-9_sub
     objects:
       track:
         - person
@@ -349,10 +402,13 @@ cameras:
         - path: rtsp://127.0.0.1:8554/hikvision-10
           roles:
             - record
-        - path: 
-            rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+        - path: rtsp://127.0.0.1:8554/hikvision-10_sub
           roles:
             - detect
+    live:
+      streams:
+        Main Stream: hikvision-10
+        Sub Stream: hikvision-10_sub
     objects:
       track:
         - person
@@ -368,12 +424,13 @@ cameras:
         - path: rtsp://127.0.0.1:8554/hikvision-11
           roles:
             - record
-        - path: 
-            rtsp://admin:{FRIGATE_HIKVISION_PASSWORD}@y.y.y.y
+        - path: rtsp://127.0.0.1:8554/hikvision-11_sub
           roles:
             - detect
     live:
       streams:
+        Main Stream: hikvision-11
+        Sub Stream: hikvision-11_sub
         hikvision-11 (Talk): hikvision-11_talk
     objects:
       track:
@@ -390,10 +447,13 @@ cameras:
         - path: rtsp://127.0.0.1:8554/pollo-1
           roles:
             - record
-        - path: 
-            rtsp://admin:{FRIGATE_POLLO_PASSWORD}@y.y.y.y
+        - path: rtsp://127.0.0.1:8554/pollo-1_sub
           roles:
             - detect
+    live:
+      streams:
+        Main Stream: pollo-1
+        Sub Stream: pollo-1_sub
     detect:
       width: 640
       height: 360
@@ -412,10 +472,13 @@ cameras:
         - path: rtsp://127.0.0.1:8554/pollo-2
           roles:
             - record
-        - path: 
-            rtsp://admin:{FRIGATE_POLLO_PASSWORD}@y.y.y.y
+        - path: rtsp://127.0.0.1:8554/pollo-2_sub
           roles:
             - detect
+    live:
+      streams:
+        Main Stream: pollo-2
+        Sub Stream: pollo-2_sub
     detect:
       width: 640
       height: 360
