@@ -14,17 +14,17 @@ helmCharts:
   namespace: istio-ingress
   releaseName: gateway
   repo: https://blob.istio.io/istio-release/charts
-  version: 1.30.9
+  version: 1.31.5
   valuesFile: gateway-proxy.yaml
 - name: base
   namespace: istio-system
   releaseName: istio-base
   repo: https://blob.istio.io/istio-release/charts
-  version: 1.30.9
+  version: 1.31.5
   includeCRDs: true
 - name: istiod
   namespace: istio-system
   releaseName: istiod
   repo: https://blob.istio.io/istio-release/charts
-  version: 1.30.9
+  version: 1.31.5
   valuesFile: istiod.yaml
