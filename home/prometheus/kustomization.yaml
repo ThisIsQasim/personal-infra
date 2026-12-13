@@ -16,7 +16,7 @@ helmCharts:
   namespace: monitoring
   releaseName: prometheus
   repo: https://prometheus-community.github.io/helm-charts
-  version: 95.0.0
+  version: 96.2.1
   includeCRDs: true
   valuesFile: kube-prometheus-stack.yaml
 - name: node-exporter-textfiles
