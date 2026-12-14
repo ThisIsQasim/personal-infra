@@ -54,14 +54,7 @@ prometheus-node-exporter:
   extraArgs:
     - --collector.textfile.directory=/host/root/var/lib/node_exporter/
 grafana:
-  imageRenderer:
-    enabled: true
-  grafana.ini:
-    log:
-      level: debug
-    unified_alerting.screenshots:
-      capture: true
-      upload_external_image_storage: false
+  enabled: false
 alertmanager:
   podDisruptionBudget:
     enabled: false
