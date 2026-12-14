@@ -102,3 +102,20 @@ spec:
                 values:
                 - byedpi
             topologyKey: "kubernetes.io/hostname"
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: byedpi
+  labels:
+    app: byedpi
+spec:
+  podSelector:
+    matchLabels:
+      app: byedpi
+  policyTypes:
+  - Ingress
+  ingress:
+  - ports:
+    - port: 1080
+    - port: 8080

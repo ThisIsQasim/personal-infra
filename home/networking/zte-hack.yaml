@@ -60,3 +60,26 @@ spec:
     name: heal
   selector:
     app: zte-hack
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: zte-hack
+  labels:
+    app: zte-hack
+spec:
+  podSelector:
+    matchLabels:
+      app: zte-hack
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: utilities
+      podSelector:
+        matchLabels:
+          app: landline
+    ports:
+    - port: 8081
