@@ -111,3 +111,26 @@ spec:
     backendRefs:
     - name: radarr
       port: 7878
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: radarr
+  labels:
+    app: radarr
+spec:
+  podSelector:
+    matchLabels:
+      app: radarr
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: utilities
+      podSelector:
+        matchLabels:
+          app: homepage
+    ports:
+    - port: 7878

@@ -101,3 +101,26 @@ spec:
     backendRefs:
     - name: jellyseerr
       port: 5055
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: jellyseerr
+  labels:
+    app: jellyseerr
+spec:
+  podSelector:
+    matchLabels:
+      app: jellyseerr
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: utilities
+      podSelector:
+        matchLabels:
+          app: homepage
+    ports:
+    - port: 5055

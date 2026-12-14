@@ -105,3 +105,26 @@ spec:
     backendRefs:
     - name: prowlarr
       port: 9696
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: prowlarr
+  labels:
+    app: prowlarr
+spec:
+  podSelector:
+    matchLabels:
+      app: prowlarr
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: utilities
+      podSelector:
+        matchLabels:
+          app: homepage
+    ports:
+    - port: 9696
