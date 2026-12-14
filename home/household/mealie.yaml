@@ -138,3 +138,26 @@ spec:
     backendRefs:
     - name: mealie
       port: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mealie
+  labels:
+    app: mealie
+spec:
+  podSelector:
+    matchLabels:
+      app: mealie
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: utilities
+      podSelector:
+        matchLabels:
+          app: homepage
+    ports:
+    - port: 9000
