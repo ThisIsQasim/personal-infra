@@ -51,8 +51,8 @@ model:
   model_type: yolo-generic
   width: 320
   height: 320
-  path: /config/yolov9-s-relu6-best_320_int8_edgetpu.tflite
-  labelmap_path: /config/labels-coco17.txt
+  path: /config/yolov9-s-relu6-sl22_320_int8_edgetpu.tflite
+  labelmap_path: /config/labels-coco17plus1.txt
 detect:
   enabled: true
   width: 1280
@@ -64,6 +64,15 @@ objects:
     - car
     - motorcycle
     - bicycle
+  filters:
+    person:
+      threshold: 0.6
+    car:
+      threshold: 0.6
+    motorcycle:
+      threshold: 0.6
+    bicycle:
+      threshold: 0.6
 record:
   enabled: true
   alerts:
