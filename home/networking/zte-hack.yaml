@@ -77,7 +77,7 @@ spec:
   - from:
     - namespaceSelector:
         matchLabels:
-          kubernetes.io/metadata.name: utilities
+          kubernetes.io/metadata.name: household
       podSelector:
         matchLabels:
           app: landline
