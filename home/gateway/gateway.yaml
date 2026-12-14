@@ -103,3 +103,22 @@ spec:
       - path:
           type: PathPrefix
           value: /
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: gateway-istio
+  namespace: istio-ingress
+spec:
+  podSelector:
+    matchLabels:
+      gateway.networking.k8s.io/gateway-name: gateway
+  policyTypes:
+  - Ingress
+  ingress:
+  - ports:
+    - port: 80
+    - port: 443
+    - port: 15021
+    - port: 15020
+    - port: 15090
