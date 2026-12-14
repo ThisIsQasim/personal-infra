@@ -6,6 +6,12 @@ resources:
 - lubelogger.yaml
 - actualbudget.yaml
 - mealie.yaml
+- landline.yaml
+
+configMapGenerator:
+- name: landline
+  envs:
+  - landline.env
 
 generators:
 - |
@@ -30,3 +36,9 @@ generators:
         kustomize.config.k8s.io/needs-hash: "true"
     envs:
     - ./mealie.enc.env
+  - metadata:
+      name: landline
+      annotations:
+        kustomize.config.k8s.io/needs-hash: "true"
+    envs:
+    - ./landline.enc.env

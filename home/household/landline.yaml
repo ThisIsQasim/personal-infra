@@ -86,8 +86,8 @@ spec:
       volumes:
       - name: data
         hostPath:
-          path: /home/utilities/landline
-          type: DirectoryOrCreate
+          path: /home/household/landline
+          type: Directory
 ---
 apiVersion: v1
 kind: Service
