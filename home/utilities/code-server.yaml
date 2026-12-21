@@ -36,8 +36,12 @@ data:
     chmod 700 ${SSH_DIR}
     chmod 0600 ${SSH_DIR}/id_rsa*
 
+    # Keep downloaded packages on the persistent volume so restarts skip the downloads.
+    APT_ARCHIVES="/home/coder/.cache/apt-archives"
+    mkdir -p ${APT_ARCHIVES}/partial
     sudo apt-get update && \
-    sudo apt-get install -y postgresql net-tools gnupg2 unzip openjdk-25-jdk tmux vim
+    sudo apt-get install -y -o Dir::Cache::archives=${APT_ARCHIVES} postgresql net-tools gnupg2 unzip openjdk-25-jdk tmux vim && \
+    sudo apt-get autoclean -o Dir::Cache::archives=${APT_ARCHIVES}
 
     sudo install -o root -g root -m 0755 -D -t /usr/local/bin /mnt/dind-image/usr/local/bin/docker /mnt/dind-image/usr/local/bin/docker-proxy
     sudo install -o root -g root -m 0755 -D -t /usr/local/libexec/docker/cli-plugins /mnt/dind-image/usr/local/libexec/docker/cli-plugins/docker-compose /mnt/dind-image/usr/local/libexec/docker/cli-plugins/docker-buildx
@@ -97,7 +101,7 @@ spec:
           - /bin/bash
           - -c
           - |
-            chown -R 1000:1000 /home/coder
+            find /home/coder -xdev \( ! -user 1000 -o ! -group 1000 \) -exec chown -h 1000:1000 {} +
         securityContext:
           runAsUser: 0
         volumeMounts:
@@ -131,7 +135,7 @@ spec:
         args:
           - --proxy-domain
           - code.home.com
-        imagePullPolicy: Always
+        imagePullPolicy: IfNotPresent
         env:
         - name: AWS_STS_REGIONAL_ENDPOINTS
           value: regional
