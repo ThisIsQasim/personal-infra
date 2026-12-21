@@ -86,6 +86,7 @@ spec:
       labels:
         app: code-server
     spec:
+      hostname: code-server
       securityContext:
         fsGroup: 1000
       initContainers:
