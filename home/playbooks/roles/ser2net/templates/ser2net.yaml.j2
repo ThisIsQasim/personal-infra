@@ -3,6 +3,6 @@
 connection: &serial
   accepter: tcp,{{ ser2net_port }}
   enable: on
-  connector: serialdev,{{ ser2net_device }},{{ ser2net_baud }}n81,local
+  connector: serialdev(uucplock=false),{{ ser2net_device }},{{ ser2net_baud }}n81,local
   options:
     kickolduser: true
