@@ -54,6 +54,15 @@ data:
 
     mkdir -p /home/coder/work/.vscode
     ln -sf /home/coder/work/infra/scripts/tasks.json /home/coder/work/.vscode/tasks.json
+  daemon.json: |
+    {
+      "builder": {
+        "gc": {
+          "enabled": true,
+          "defaultMaxUsedSpace": "40GB"
+        }
+      }
+    }
 ---
 apiVersion: v1
 kind: Service
@@ -114,6 +123,12 @@ spec:
         volumeMounts:
         - name: docker
           mountPath: /var/run/
+        # Keep images and build cache off the node root disk, where they cause evictions.
+        - name: docker-data
+          mountPath: /var/lib/docker
+        - name: entrypoints
+          mountPath: /etc/docker/daemon.json
+          subPath: daemon.json
         - name: data
           mountPath: /home/coder
         startupProbe:
@@ -204,6 +219,10 @@ spec:
           defaultMode: 493
       - name: docker
         emptyDir: {}
+      - name: docker-data
+        hostPath:
+          path: /mnt/external/code-server-docker
+          type: DirectoryOrCreate
       - name: dind-image
         image:
           reference: public.ecr.aws/docker/library/docker:29.10.2-dind
@@ -226,9 +245,6 @@ spec:
               path: token
       nodeSelector:
         kubernetes.io/hostname: node3
-      tolerations:
-      - key: node.kubernetes.io/disk-pressure
-        operator: Exists
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
