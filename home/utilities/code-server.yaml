@@ -54,6 +54,13 @@ data:
 
     mkdir -p /home/coder/work/.vscode
     ln -sf /home/coder/work/infra/scripts/tasks.json /home/coder/work/.vscode/tasks.json
+
+    # Personal startup scripts, kept on the persistent volume.
+    for script in /home/coder/entrypoint.d/*; do
+      if [ -f "$script" ] && [ -x "$script" ]; then
+        "$script"
+      fi
+    done
   daemon.json: |
     {
       "builder": {
