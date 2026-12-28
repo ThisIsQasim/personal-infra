@@ -53,7 +53,16 @@ spec:
         - name: FRIGATE_URL
           value: http://frigate.ha.svc:5000
         - name: CAMERAS
-          value: gate=hikvision-5=Main gate,garage=hikvision-7=Garage,stairs=pollo-1=Stairs
+          value: >-
+            gate=hikvision-5=Main gate=gate_opening>drive,
+            garage=hikvision-7=Garage,
+            stairs=pollo-1=Stairs,
+            front-lawn=hikvision-1=Front lawn,
+            lawn-seating=hikvision-3=Lawn seating,
+            side-passage=hikvision-4=Side passage,
+            garden=hikvision-6=Garden,
+            boundary=hikvision-8=Boundary wall,
+            new-room=hikvision-11=New room
         - name: BATTERY_KWH
           value: "10"
         - name: BATTERY_RESERVE

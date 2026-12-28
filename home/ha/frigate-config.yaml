@@ -305,6 +305,12 @@ cameras:
     zones:
       inner_yard:
         coordinates: 0,0.25,0,1,1,1,0.998,0.087,0.878,0.098,0.483,0.125
+      # Aangan tells who came in from who left by which of these comes first.
+      # The first is only the opening, so nobody is in it while the gate is shut.
+      gate_opening:
+        coordinates: 0.325,0.1,0.335,0.53,0.87,0.35,0.885,0.06
+      drive:
+        coordinates: 0.34,0.6,0.3,1,1,1,1,0.5,0.88,0.41
   hikvision-6:
     record:
       motion:
