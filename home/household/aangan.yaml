@@ -102,14 +102,6 @@ metadata:
   name: aangan
   labels:
     app: aangan
-  annotations:
-    gethomepage.dev/description: Wall display
-    gethomepage.dev/enabled: "true"
-    gethomepage.dev/group: Household
-    gethomepage.dev/icon: https://aangan.home.com/apple-touch-icon.png
-    gethomepage.dev/name: Aangan
-    gethomepage.dev/pod-selector: app=aangan
-    gethomepage.dev/weight: "5"
 spec:
   parentRefs:
   - group: gateway.networking.k8s.io
