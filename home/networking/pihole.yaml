@@ -522,10 +522,17 @@ spec:
           TABLE=10
           ip route show table ${TABLE} | grep "default via ${GATEWAY} dev ${INTERFACE}" || \
             ip route add default via ${GATEWAY} dev ${INTERFACE} table ${TABLE}
+          # Service IPs are rewritten to pod IPs before routing, so match replies by pod
+          # network and port. Sends them via the router and satisfies rp_filter.
+          for MATCH in "udp sport 53" "tcp sport 53" "tcp sport 80" "tcp sport 443"; do
+            RULE="from y.y.y.y
+            while ip rule del ${RULE} 2>/dev/null; do :; done
+            ip rule add ${RULE}
+          done
+          # Remove rules matching service IPs, which have no effect
           for VIP in y.y.y.y
             for NET in y.y.y.y
-              ip rule del from ${VIP} to ${NET} table ${TABLE} 2>/dev/null || true
-              ip rule add from ${VIP} to ${NET} table ${TABLE}
+              while ip rule del from ${VIP} to ${NET} table ${TABLE} 2>/dev/null; do :; done
             done
           done
           ip link show mvlan-shim || \
