@@ -305,7 +305,7 @@ cameras:
     zones:
       inner_yard:
         coordinates: 0,0.25,0,1,1,1,0.998,0.087,0.878,0.098,0.483,0.125
-      # Aangan tells who came in from who left by which of these comes first.
+      # Aangan tells who came in from who left by which way they go between these.
       # The first is only the opening, so nobody is in it while the gate is shut.
       gate_opening:
         coordinates: 0.325,0.1,0.335,0.53,0.87,0.35,0.885,0.06
@@ -379,6 +379,13 @@ cameras:
       outer_garage:
         coordinates: 
           0,0.372,0,0,1,0,1,1,0.766,1,0.776,0.599,0.675,0.498,0.503,0.42,0.285,0.346
+        objects:
+          - car
+      # Where the cars are parked, which is the rest of the view. Aangan tells a
+      # car coming home from one leaving by which way it goes between the two.
+      garage_bays:
+        coordinates: 
+          0,0.372,0.285,0.346,0.503,0.42,0.675,0.498,0.776,0.599,0.766,1,0,1
         objects:
           - car
   hikvision-8:

@@ -55,7 +55,7 @@ spec:
         - name: CAMERAS
           value: >-
             gate=hikvision-5=Main gate=gate_opening>drive,
-            garage=hikvision-7=Garage,
+            garage=hikvision-7=Garage=outer_garage>garage_bays,
             stairs=pollo-1=Stairs,
             front-lawn=hikvision-1=Front lawn,
             lawn-seating=hikvision-3=Lawn seating,
