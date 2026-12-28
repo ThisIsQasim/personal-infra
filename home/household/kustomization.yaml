@@ -7,6 +7,7 @@ resources:
 - actualbudget.yaml
 - mealie.yaml
 - landline.yaml
+- aangan.yaml
 
 configMapGenerator:
 - name: landline
@@ -42,3 +43,9 @@ generators:
         kustomize.config.k8s.io/needs-hash: "true"
     envs:
     - ./landline.enc.env
+  - metadata:
+      name: aangan
+      annotations:
+        kustomize.config.k8s.io/needs-hash: "true"
+    envs:
+    - ./aangan.enc.env

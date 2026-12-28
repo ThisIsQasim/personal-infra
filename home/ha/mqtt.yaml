@@ -340,3 +340,27 @@ spec:
       node: node2
   podMetricsEndpoints:
   - port: metrics
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mqtt
+  labels:
+    app: mqtt
+spec:
+  podSelector:
+    matchLabels:
+      app: mqtt
+      node: node2
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: household
+      podSelector:
+        matchLabels:
+          app: aangan
+    ports:
+    - port: 1883

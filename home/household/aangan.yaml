@@ -1,0 +1,129 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aangan
+  labels:
+    app: aangan
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: aangan
+  template:
+    metadata:
+      labels:
+        app: aangan
+    spec:
+      containers:
+      - name: aangan
+        image: public.ecr.aws/docker/library/golang:1.27.5-alpine
+        imagePullPolicy: IfNotPresent
+        # There's no image of its own yet: the built program and web app are
+        # copied to /data, and a restart picks up new ones.
+        command:
+        - /bin/sh
+        - -c
+        - |
+          until [ -x /data/aangan ]; do
+            echo "Waiting for /data/aangan"
+            sleep 5
+          done
+          exec /data/aangan
+        env:
+        - name: TZ
+          value: Asia/Karachi
+        - name: LISTEN
+          value: ":8080"
+        - name: UI_DIR
+          value: /data/ui
+        - name: DATA
+          value: /data/aangan.db
+        - name: MQTT_URL
+          value: tcp://mqtt.ha.svc:1883
+        - name: BATTERY_KWH
+          value: "10"
+        - name: BATTERY_RESERVE
+          value: "20"
+        envFrom:
+        - secretRef:
+            name: aangan
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            port: http
+            path: /
+        resources:
+          requests:
+            cpu: "50m"
+          limits:
+            memory: "256Mi"
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: data
+          mountPath: /data
+      restartPolicy: Always
+      nodeSelector:
+        kubernetes.io/hostname: node1
+      volumes:
+      - name: data
+        hostPath:
+          path: /home/household/aangan
+          type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: aangan
+  labels:
+    app: aangan
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8080
+    targetPort: http
+    protocol: TCP
+    name: http
+  selector:
+    app: aangan
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: aangan
+  labels:
+    app: aangan
+  annotations:
+    gethomepage.dev/description: Wall display
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/group: Household
+    gethomepage.dev/icon: https://aangan.home.com/apple-touch-icon.png
+    gethomepage.dev/name: Aangan
+    gethomepage.dev/pod-selector: app=aangan
+    gethomepage.dev/weight: "5"
+spec:
+  parentRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: gateway
+    namespace: istio-ingress
+    sectionName: https
+  hostnames:
+  - aangan.home.com
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    backendRefs:
+    - name: aangan
+      port: 8080
