@@ -54,8 +54,6 @@ spec:
           value: http://frigate.ha.svc:5000
         - name: JELLYFIN_URL
           value: http://jellyfin.entertainment.svc.cluster.local:8096
-        - name: JELLYFIN_TV
-          value: Living room
         - name: SONARR_URL
           value: http://sonarr.entertainment.svc.cluster.local:8989
         - name: RADARR_URL
