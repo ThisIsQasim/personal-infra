@@ -533,7 +533,10 @@ spec:
           ip link set mvlan-shim up
           ip route replace y.y.y.y
           ip route replace y.y.y.y
-          sleep inf
+          # Exit on TERM right away, leaving the rules in place for the next pod
+          trap 'exit 0' TERM
+          sleep inf &
+          wait $!
         securityContext:
           runAsUser: 0
           runAsGroup: 0
