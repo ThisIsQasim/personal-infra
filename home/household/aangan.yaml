@@ -58,6 +58,10 @@ spec:
           value: http://sonarr.entertainment.svc.cluster.local:8989
         - name: RADARR_URL
           value: http://radarr.entertainment.svc.cluster.local:7878
+        - name: HOMEBRIDGE_URL
+          value: http://homebridge.ha.svc:8581
+        - name: ROOMS_FILE
+          value: /config/rooms.yaml
         - name: CAMERAS
           value: >-
             gate=hikvision-5=Main gate=gate_opening>drive,
@@ -97,6 +101,9 @@ spec:
         volumeMounts:
         - name: data
           mountPath: /data
+        - name: config
+          mountPath: /config
+          readOnly: true
       restartPolicy: Always
       nodeSelector:
         kubernetes.io/hostname: node1
@@ -105,6 +112,9 @@ spec:
         hostPath:
           path: /home/household/aangan
           type: DirectoryOrCreate
+      - name: config
+        configMap:
+          name: aangan
 ---
 apiVersion: v1
 kind: Service

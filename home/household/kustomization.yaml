@@ -10,6 +10,9 @@ resources:
 - aangan.yaml
 
 configMapGenerator:
+- name: aangan
+  files:
+  - rooms.yaml=aangan-rooms.yaml
 - name: landline
   envs:
   - landline.env

@@ -1,0 +1,105 @@
+# What's in each room and what the scenes do, for Aangan. Accessories go by
+# their name in Homebridge, or by their serial number.
+rooms:
+  - name: Bedroom
+    lights:
+      - name: Bright
+        look: bright
+        switches:
+          - Side Lights - East Switch
+          - South Spot Light - East Switch
+          - South Flood Light - East Switch
+          - North Flood Light - East Switch
+          - North Spot Light - East Switch
+      - name: Soft
+        look: soft
+        switches:
+          - West Fancy Light - East Switch
+          - East Fancy Light - East Switch
+      - name: Night
+        look: night
+        switches:
+          - Corner Light - West Switch
+          - Hanging Lights - West Switch
+    lamp: Lamp
+    ac: Kenwood eSmart 1820s
+    # Whatever measures the room. The AC heats or cools by it.
+    thermometer: Kenwood eSmart 1820s
+    fan: Fan
+    attached:
+      - name: Bathroom
+        light:
+          - Bathroom Light l1
+          - Bathroom Light l2
+          - Mirror Light
+
+  - name: Study
+    lights:
+      - name: Bright
+        look: bright
+        switches:
+          - Study Switch l2
+          - Study Switch l3
+          - Study Switch l7
+      - name: Soft
+        look: soft
+        switches:
+          - Study Switch l6
+    # Its thermometer reads 43 degrees, so the AC stays in the mode it's in.
+    ac: 502cc6699f61
+
+  - name: Laundry
+    lights:
+      - name: Bright
+        look: bright
+        switches:
+          - Laundry Switch l1
+      - name: Soft
+        look: soft
+        switches:
+          - Laundry Switch l3
+    fan: Laundry Fan
+    exhaust: Laundry Switch l2
+
+  - name: Outside
+    lights:
+      - name: Balcony
+        look: bright
+        switches:
+          - Balcony Switch l1
+          - Balcony Switch l2
+          - Balcony Switch l3
+          - Balcony Switch l4
+      - name: Terrace
+        look: bright
+        switches:
+          - Terrace Switch l2
+          - Terrace Switch l3
+          - Terrace Switch l4
+      - name: Entrance
+        look: night
+        switches:
+          - Terrace Switch l1
+
+# A scene turns things on and off and leaves the rest alone. Each thing is a
+# room and what's in it: one of its lights, or lamp, ac, fan, exhaust,
+# bathroom. "all" means every room that has it.
+scenes:
+  - name: Morning
+    icon: sun
+    on:
+      - bedroom bright
+  - name: Movie
+    icon: screen
+    opens: cinema
+    off:
+      - study bright
+  - name: Wind Down
+    icon: dusk
+    off:
+      - all bright
+  - name: Goodnight
+    icon: moon
+    off:
+      - all bright
+      - all soft
