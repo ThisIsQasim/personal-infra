@@ -522,9 +522,12 @@ spec:
           TABLE=10
           ip route show table ${TABLE} | grep "default via ${GATEWAY} dev ${INTERFACE}" || \
             ip route add default via ${GATEWAY} dev ${INTERFACE} table ${TABLE}
-          ip rule show table ${TABLE} | grep "from y.y.y.y
-            ip rule add from y.y.y.y
-            ip rule add from y.y.y.y
+          for VIP in y.y.y.y
+            for NET in y.y.y.y
+              ip rule del from ${VIP} to ${NET} table ${TABLE} 2>/dev/null || true
+              ip rule add from ${VIP} to ${NET} table ${TABLE}
+            done
+          done
           ip link show mvlan-shim || \
             ip link add mvlan-shim link eno1 type macvlan mode bridge
           ip link set mvlan-shim up
