@@ -45,6 +45,7 @@ rooms:
         look: soft
         switches:
           - Study Switch l6
+    fan: Study Switch l4
     # Its thermometer reads 43 degrees, so the AC stays in the mode it's in.
     ac: 502cc6699f61
 
