@@ -41,6 +41,13 @@ spec:
           value: /data/ui
         - name: DATA
           value: /data/aangan.db
+        - name: PUBLIC_URL
+          value: https://aangan.home.com
+        - name: OIDC_ISSUER
+          value: https://authentik.home.com/application/o/aangan/
+        # A public client, so there is no secret.
+        - name: OIDC_CLIENT_ID
+          value: 5X8Ohh6mQ928Uq19OJwqfmdXWv7nTKmh1PayEE82
         - name: MQTT_URL
           value: tcp://mqtt.ha.svc:1883
         - name: BATTERY_KWH
