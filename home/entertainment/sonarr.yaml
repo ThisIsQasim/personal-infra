@@ -132,5 +132,11 @@ spec:
       podSelector:
         matchLabels:
           app: homepage
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: household
+      podSelector:
+        matchLabels:
+          app: aangan
     ports:
     - port: 8989

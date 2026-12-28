@@ -50,6 +50,10 @@ spec:
           value: 5X8Ohh6mQ928Uq19OJwqfmdXWv7nTKmh1PayEE82
         - name: MQTT_URL
           value: tcp://mqtt.ha.svc:1883
+        - name: FRIGATE_URL
+          value: http://frigate.ha.svc:5000
+        - name: CAMERAS
+          value: gate=hikvision-5=Main gate,garage=hikvision-7=Garage,stairs=pollo-1=Stairs
         - name: BATTERY_KWH
           value: "10"
         - name: BATTERY_RESERVE
