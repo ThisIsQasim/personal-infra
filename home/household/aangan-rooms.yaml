@@ -17,6 +17,8 @@ rooms:
           - North Spot Light - East Switch
       - name: Soft
         look: soft
+        # How bright the lamp is with these lights.
+        lamp: 100
         switches:
           - West Fancy Light - East Switch
           - East Fancy Light - East Switch
@@ -24,6 +26,7 @@ rooms:
           - Hanging Lights - West Switch
       - name: Night
         look: night
+        lamp: 5
         switches:
           - Corner Light - West Switch
           - Hanging Lights - West Switch
