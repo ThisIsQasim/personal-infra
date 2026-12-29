@@ -20,6 +20,8 @@ rooms:
         switches:
           - West Fancy Light - East Switch
           - East Fancy Light - East Switch
+          - Corner Light - West Switch
+          - Hanging Lights - West Switch
       - name: Night
         look: night
         switches:
