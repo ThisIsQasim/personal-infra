@@ -303,8 +303,9 @@ cameras:
         required_zones:
           - inner_yard
     zones:
+      # Its top is partway down the gate, as what passes in the street shows over it.
       inner_yard:
-        coordinates: 0,0.25,0,1,1,1,0.998,0.087,0.878,0.098,0.483,0.125
+        coordinates: 0,0.25,0,1,1,1,0.998,0.2,0.878,0.2,0.483,0.25
       # Aangan tells who came in from who left by which way they go between these.
       # The first is only the opening, so nobody is in it while the gate is shut.
       gate_opening:
