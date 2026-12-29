@@ -108,8 +108,13 @@ scenes:
     icon: dusk
     off:
       - all bright
+    on:
+      - bedroom soft
+      - study soft
   - name: Goodnight
     icon: moon
     off:
       - all bright
       - all soft
+    on:
+      - bedroom night
