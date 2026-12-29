@@ -78,7 +78,7 @@ spec:
           value: /config/rooms.yaml
         - name: CAMERAS
           value: >-
-            gate=hikvision-5=Main gate=gate_opening>drive,
+            gate=hikvision-5=Main gate=gate_opening>drive=0.4 0.47 0.58 0.62,
             garage=hikvision-7=Garage=outer_garage>garage_bays,
             stairs=pollo-1=Stairs,
             front-lawn=hikvision-1=Front lawn,
