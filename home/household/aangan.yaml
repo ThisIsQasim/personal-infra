@@ -1,4 +1,13 @@
 ---
+# landline knows Aangan by this account's token.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: aangan
+  labels:
+    app: aangan
+automountServiceAccountToken: false
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -17,6 +26,7 @@ spec:
       labels:
         app: aangan
     spec:
+      serviceAccountName: aangan
       containers:
       - name: aangan
         image: public.ecr.aws/docker/library/golang:1.27.5-alpine
@@ -60,6 +70,10 @@ spec:
           value: http://radarr.entertainment.svc.cluster.local:7878
         - name: HOMEBRIDGE_URL
           value: http://homebridge.ha.svc:8581
+        - name: LANDLINE_URL
+          value: http://landline.household.svc:8080
+        - name: LANDLINE_TOKEN_FILE
+          value: /var/run/secrets/landline/token
         - name: ROOMS_FILE
           value: /config/rooms.yaml
         - name: CAMERAS
@@ -104,6 +118,9 @@ spec:
         - name: config
           mountPath: /config
           readOnly: true
+        - name: landline-token
+          mountPath: /var/run/secrets/landline
+          readOnly: true
       restartPolicy: Always
       nodeSelector:
         kubernetes.io/hostname: node1
@@ -115,6 +132,13 @@ spec:
       - name: config
         configMap:
           name: aangan
+      - name: landline-token
+        projected:
+          sources:
+          - serviceAccountToken:
+              audience: landline
+              expirationSeconds: 3600
+              path: token
 ---
 apiVersion: v1
 kind: Service

@@ -1,5 +1,9 @@
 # What's in each room and what the scenes do, for Aangan. Accessories go by
 # their name in Homebridge, or by their serial number.
+
+# The room whose lights and AC are among the controls on Home.
+home: Bedroom
+
 rooms:
   - name: Bedroom
     lights:
