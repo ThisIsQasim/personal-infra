@@ -74,6 +74,10 @@ spec:
           value: http://landline.household.svc:8080
         - name: LANDLINE_TOKEN_FILE
           value: /var/run/secrets/landline/token
+        - name: REMINDERS_URL
+          value: http://127.0.0.1:8090
+        - name: REMINDERS_BUY
+          value: Grocery
         - name: ROOMS_FILE
           value: /config/rooms.yaml
         - name: CAMERAS
@@ -121,6 +125,55 @@ spec:
         - name: landline-token
           mountPath: /var/run/secrets/landline
           readOnly: true
+      # Signs in to iCloud Reminders. Only the container above can reach it.
+      - name: reminders
+        image: public.ecr.aws/docker/library/python:3.14-slim
+        imagePullPolicy: IfNotPresent
+        command:
+        - /bin/sh
+        - -c
+        - |
+          until [ -f /data/icloud/main.py ]; do
+            echo "Waiting for /data/icloud/main.py"
+            sleep 5
+          done
+          umask 077
+          exec python /data/icloud/main.py
+        env:
+        - name: TZ
+          value: Asia/Karachi
+        - name: LISTEN
+          value: 127.0.0.1:8090
+        - name: PYTHONPATH
+          value: /data/icloud/lib
+        - name: PYTHONDONTWRITEBYTECODE
+          value: "1"
+        - name: SESSION_DIR
+          value: /data/icloud/session
+        - name: ICLOUD_EMAIL
+          valueFrom:
+            secretKeyRef:
+              name: aangan
+              key: ICLOUD_EMAIL
+        - name: ICLOUD_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: aangan
+              key: ICLOUD_PASSWORD
+        resources:
+          requests:
+            cpu: "10m"
+          limits:
+            memory: "256Mi"
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: data
+          mountPath: /data/icloud
+          subPath: icloud
       restartPolicy: Always
       nodeSelector:
         kubernetes.io/hostname: node1
