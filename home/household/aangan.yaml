@@ -78,6 +78,8 @@ spec:
           value: http://127.0.0.1:8090
         - name: REMINDERS_BUY
           value: Grocery
+        - name: TV_URL
+          value: http://127.0.0.1:8090
         - name: ROOMS_FILE
           value: /config/rooms.yaml
         - name: CAMERAS
@@ -125,7 +127,8 @@ spec:
         - name: landline-token
           mountPath: /var/run/secrets/landline
           readOnly: true
-      # Signs in to iCloud Reminders. Only the container above can reach it.
+      # Syncs iCloud Reminders and plays on the Apple TV. Only the container above
+      # can reach it.
       - name: reminders
         image: public.ecr.aws/docker/library/python:3.15-slim
         imagePullPolicy: IfNotPresent
@@ -160,6 +163,16 @@ spec:
             secretKeyRef:
               name: aangan
               key: ICLOUD_PASSWORD
+        - name: TV_ADDRESS
+          value: y.y.y.y
+        - name: TV_PROFILE
+          value: Qasim
+        - name: TV_CREDENTIALS
+          valueFrom:
+            secretKeyRef:
+              name: aangan
+              key: TV_CREDENTIALS
+              optional: true
         resources:
           requests:
             cpu: "10m"
