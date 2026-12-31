@@ -127,7 +127,7 @@ spec:
           readOnly: true
       # Signs in to iCloud Reminders. Only the container above can reach it.
       - name: reminders
-        image: public.ecr.aws/docker/library/python:3.14-slim
+        image: public.ecr.aws/docker/library/python:3.15-slim
         imagePullPolicy: IfNotPresent
         command:
         - /bin/sh
