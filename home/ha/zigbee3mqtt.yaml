@@ -78,7 +78,7 @@ spec:
         runAsGroup: 1000
         runAsNonRoot: true
       containers:
-      - image: koenkk/zigbee2mqtt:2.14.4
+      - image: koenkk/zigbee2mqtt:2.15.0
         imagePullPolicy: IfNotPresent
         name: zigbee3mqtt
         env:
