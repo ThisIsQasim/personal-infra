@@ -1,0 +1,139 @@
+# Takes pushed images straight into the containerd of the node it's on, where pods
+# find them without a registry. Spegel gives them to the other nodes. Unregistry has no login
+# and its socket is as good as root on the node, so it only listens inside the pod
+# and token-auth-proxy decides who can push what.
+#
+# Push from code-server:
+#   kubectl -n utilities port-forward svc/unregistry 5000
+#   kubectl -n utilities create token code-server --audience=registry.internal --duration=10m |
+#     docker login 127.0.0.1:5000 -u token --password-stdin
+#   docker push 127.0.0.1:5000/registry.internal/aangan:TAG
+#
+# A pod then uses registry.internal/aangan:TAG. No such host exists, so every build
+# needs its own tag and imagePullPolicy IfNotPresent.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: unregistry
+  labels:
+    app: unregistry
+data:
+  config.yaml: |
+    target: http://127.0.0.1:5000
+    inbound:
+      auth:
+        jwt:
+        - name: cluster
+          issuer: https://kubernetes.home.com
+          jwks_url: https://kubernetes.home.com/openid/v1/jwks
+          audiences:
+          - registry.internal
+          credentials:
+          - location: basic
+    acl:
+    - principals:
+      - mode: jwt
+        source: cluster
+        claims:
+          sub: system:serviceaccount:utilities:code-server
+      paths:
+      - /v2/
+      - /v2/registry.internal/aangan/*
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: unregistry
+  labels:
+    app: unregistry
+spec:
+  type: ClusterIP
+  ports:
+  - port: 5000
+    targetPort: http
+    protocol: TCP
+    name: http
+  selector:
+    app: unregistry
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unregistry
+  labels:
+    app: unregistry
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: unregistry
+  template:
+    metadata:
+      labels:
+        app: unregistry
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: token-auth-proxy
+        image: ghcr.io/thisisqasim/token-auth-proxy:0.0.1-dev23
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            port: http
+            path: /healthz
+        resources:
+          requests:
+            cpu: "10m"
+            memory: "32Mi"
+          limits:
+            memory: "64Mi"
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: config
+          mountPath: /etc/token-auth-proxy
+          readOnly: true
+      - name: unregistry
+        image: ghcr.io/psviderski/unregistry:0.4.2
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: UNREGISTRY_ADDR
+          value: 127.0.0.1:5000
+        - name: UNREGISTRY_CONTAINERD_NAMESPACE
+          value: k8s.io
+        resources:
+          requests:
+            cpu: "10m"
+            memory: "32Mi"
+          limits:
+            memory: "256Mi"
+        securityContext:
+          runAsUser: 0 # owns the socket
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        # The folder, as the socket is a new one each time containerd restarts.
+        - name: containerd
+          mountPath: /run/containerd
+          readOnly: true
+      volumes:
+      - name: config
+        configMap:
+          name: unregistry
+      - name: containerd
+        hostPath:
+          path: /run/containerd
+          type: Directory

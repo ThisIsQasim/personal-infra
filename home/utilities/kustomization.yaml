@@ -9,6 +9,7 @@ resources:
 - apcupsd.yaml
 - backups.yaml
 - oidc-discovery.yaml
+- unregistry.yaml
 
 generators:
 - |
