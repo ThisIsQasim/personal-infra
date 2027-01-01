@@ -34,12 +34,24 @@ data:
           - registry.internal
           credentials:
           - location: basic
+        - name: gitea
+          issuer: https://git.project.com/api/actions/oidc
+          jwks_url: https://git.project.com/api/actions/oidc/jwks
+          audiences:
+          - registry.internal
+          credentials:
+          - location: basic
     acl:
     - principals:
       - mode: jwt
         source: cluster
         claims:
           sub: system:serviceaccount:utilities:code-server
+      - mode: jwt # a build of Aangan from main
+        source: gitea
+        claims:
+          repository: Qasim/aangan
+          ref: refs/heads/main
       paths:
       - /v2/
       - /v2/registry.internal/aangan/*
