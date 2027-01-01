@@ -29,7 +29,7 @@ spec:
       serviceAccountName: aangan
       containers:
       - name: aangan
-        image: registry.internal/aangan:89d65fa
+        image: registry.internal/aangan:fed0430
         imagePullPolicy: IfNotPresent
         env:
         - name: TZ
