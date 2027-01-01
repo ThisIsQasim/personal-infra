@@ -80,6 +80,10 @@ spec:
           value: Grocery
         - name: TV_URL
           value: http://127.0.0.1:8090
+        - name: TRAILERS_URL
+          value: http://127.0.0.1:8090
+        - name: TRAILERS_DIR
+          value: /data/icloud/trailers
         - name: ROOMS_FILE
           value: /config/rooms.yaml
         - name: CAMERAS
@@ -127,7 +131,7 @@ spec:
         - name: landline-token
           mountPath: /var/run/secrets/landline
           readOnly: true
-      # Syncs iCloud Reminders and plays on the Apple TV. Only the container above
+      # Syncs iCloud Reminders, plays on the Apple TV and downloads trailers. Only the container above
       # can reach it.
       - name: reminders
         image: public.ecr.aws/docker/library/python:3.15-slim
@@ -153,6 +157,8 @@ spec:
           value: "1"
         - name: SESSION_DIR
           value: /data/icloud/session
+        - name: TRAILERS_DIR
+          value: /data/icloud/trailers
         - name: ICLOUD_EMAIL
           valueFrom:
             secretKeyRef:
@@ -177,7 +183,8 @@ spec:
           requests:
             cpu: "10m"
           limits:
-            memory: "256Mi"
+            # downloading a trailer takes about 400 MB for some seconds
+            memory: "768Mi"
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
