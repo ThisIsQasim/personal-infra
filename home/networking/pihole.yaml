@@ -524,7 +524,7 @@ spec:
             ip route add default via ${GATEWAY} dev ${INTERFACE} table ${TABLE}
           # Service IPs are rewritten to pod IPs before routing, so match replies by pod
           # network and port. Sends them via the router and satisfies rp_filter.
-          for MATCH in "udp sport 53" "tcp sport 53" "tcp sport 80" "tcp sport 443"; do
+          for MATCH in "udp sport 53" "tcp sport 53" "tcp sport 80" "tcp sport 443" "tcp sport 8555" "udp sport 8555"; do
             RULE="from y.y.y.y
             while ip rule del ${RULE} 2>/dev/null; do :; done
             ip rule add ${RULE}
