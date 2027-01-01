@@ -29,26 +29,13 @@ spec:
       serviceAccountName: aangan
       containers:
       - name: aangan
-        image: public.ecr.aws/docker/library/golang:1.27.5-alpine
+        image: registry.internal/aangan:42b3d71
         imagePullPolicy: IfNotPresent
-        # There's no image of its own yet: the built program and web app are
-        # copied to /data, and a restart picks up new ones.
-        command:
-        - /bin/sh
-        - -c
-        - |
-          until [ -x /data/aangan ]; do
-            echo "Waiting for /data/aangan"
-            sleep 5
-          done
-          exec /data/aangan
         env:
         - name: TZ
           value: Asia/Karachi
         - name: LISTEN
           value: ":8080"
-        - name: UI_DIR
-          value: /data/ui
         - name: DATA
           value: /data/aangan.db
         - name: PUBLIC_URL
@@ -134,27 +121,13 @@ spec:
       # Syncs iCloud Reminders, plays on the Apple TV and downloads trailers. Only the container above
       # can reach it.
       - name: reminders
-        image: public.ecr.aws/docker/library/python:3.15-slim
+        image: registry.internal/aangan/helper:04e82ef
         imagePullPolicy: IfNotPresent
-        command:
-        - /bin/sh
-        - -c
-        - |
-          until [ -f /data/icloud/main.py ]; do
-            echo "Waiting for /data/icloud/main.py"
-            sleep 5
-          done
-          umask 077
-          exec python /data/icloud/main.py
         env:
         - name: TZ
           value: Asia/Karachi
         - name: LISTEN
           value: 127.0.0.1:8090
-        - name: PYTHONPATH
-          value: /data/icloud/lib
-        - name: PYTHONDONTWRITEBYTECODE
-          value: "1"
         - name: SESSION_DIR
           value: /data/icloud/session
         - name: TRAILERS_DIR
